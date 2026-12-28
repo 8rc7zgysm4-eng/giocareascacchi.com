@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: scacchi-online
+    runtime: python
+    plan: free
+    region: frankfurt
+    numInstances: 1
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 100 --bind 0.0.0.0:$PORT chess_app:app
+    healthCheckPath: /
+    envVars:
+      - key: CHESS_SECRET_KEY
+        generateValue: true
